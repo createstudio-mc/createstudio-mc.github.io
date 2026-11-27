@@ -450,3 +450,157 @@
         category: "economy",
         file: "EcoGosuslugi-1.0.jar",
         size: "20.2 KB",
+        				desc: "Система игровых госуслуг, паспортов и заявок для PaperMC 1.21.x.",
+				commands: [
+					{ cmd: "/gosuslugi", perm: "ecogos.use", info: "Открыть меню услуг" },
+					{ cmd: "/gosuslugi reload", perm: "ecogos.admin", info: "Перезагрузить конфиг" }
+				]
+			},
+			{
+				name: "EcoGPS",
+				version: "1.0.0",
+				status: "RELEASE",
+				category: "utility",
+				file: "EcoGPS-1.0.0.jar",
+				size: "13.5 KB",
+				desc: "Навигатор по точкам, варпам и координатам сервера.",
+				commands: [
+					{ cmd: "/gps <точка>", perm: "ecogps.use", info: "Проложить маршрут" },
+					{ cmd: "/gps set <имя>", perm: "ecogps.admin", info: "Добавить точку" }
+				]
+			},
+			{
+				name: "EcoClicker",
+				version: "1.0",
+				status: "RELEASE",
+				category: "economy",
+				file: "EcoClicker-1.0.jar",
+				size: "8.0 KB",
+				desc: "Игровой кликер для заработка валюты и прокачки множителей.",
+				commands: [
+					{ cmd: "/clicker", perm: "ecoclicker.use", info: "Открыть меню кликера" }
+				]
+			},
+			{
+				name: "EcoApps",
+				version: "1.0",
+				status: "RELEASE",
+				category: "utility",
+				file: "EcoApps-1.0.jar",
+				size: "9.5 KB",
+				desc: "Внутриигровой смартфон с мини-приложениями.",
+				commands: [
+					{ cmd: "/apps", perm: "ecoapps.use", info: "Открыть список приложений" }
+				]
+			},
+			{
+				name: "EcoEnch",
+				version: "1.0",
+				status: "RELEASE",
+				category: "gameplay",
+				file: "EcoEnch-1.0.jar",
+				size: "11.3 KB",
+				desc: "Кастомные зачарования с уникальными эффектами.",
+				commands: [
+					{ cmd: "/ecoench give", perm: "ecoench.admin", info: "Выдать книгу чар" }
+				]
+			},
+			{
+				name: "aRTP",
+				version: "1.0.0",
+				status: "SNAPSHOT",
+				category: "utility",
+				file: "aRTP-1.0.0-SNAPSHOT.jar",
+				size: "6.0 KB",
+				desc: "Асинхронная случайная телепортация без нагрузки на главный поток.",
+				commands: [
+					{ cmd: "/rtp", perm: "artp.use", info: "Случайный телепорт" }
+				]
+			}
+		];
+
+		let currentCategory = "all";
+		const grid = document.getElementById("pluginsGrid");
+		const searchInput = document.getElementById("searchInput");
+
+		function renderPlugins() {
+			const query = searchInput.value.toLowerCase().trim();
+			grid.innerHTML = "";
+
+			const filtered = plugins.filter(p => {
+				const matchesCat = currentCategory === "all" || p.category === currentCategory;
+				const matchesQuery =
+					p.name.toLowerCase().includes(query) ||
+					p.desc.toLowerCase().includes(query) ||
+					p.commands.some(c => c.cmd.toLowerCase().includes(query));
+				return matchesCat && matchesQuery;
+			});
+
+			filtered.forEach(p => {
+				const statusClass = p.status === "RELEASE" ? "status-release" : "status-snapshot";
+				const card = document.createElement("div");
+				card.className = "card";
+				card.innerHTML = `
+					<div>
+						<div class="card-top">
+							<div class="card-title">${p.name}</div>
+							<div class="badges">
+								<span class="${statusClass}">${p.status}</span>
+								<span class="ver-badge">${p.version}</span>
+							</div>
+						</div>
+						<p class="card-desc">${p.desc}</p>
+					</div>
+					<div>
+						<div class="card-meta">${p.file} • ${p.size}</div>
+						<div class="card-actions">
+							<button class="btn-secondary" onclick='openModal(${JSON.stringify(p)})'>Команды</button>
+							<a href="releases/${p.file}" class="btn-primary" download>Скачать .jar</a>
+						</div>
+					</div>
+				`;
+				grid.appendChild(card);
+			});
+		}
+
+		document.querySelectorAll(".filter-btn").forEach(btn => {
+			btn.addEventListener("click", () => {
+				document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+				btn.classList.add("active");
+				currentCategory = btn.dataset.cat;
+				renderPlugins();
+			});
+		});
+
+		searchInput.addEventListener("input", renderPlugins);
+
+		function openModal(plugin) {
+			document.getElementById("modalTitle").textContent = `${plugin.name} v${plugin.version}`;
+			document.getElementById("modalDesc").textContent = plugin.desc;
+			document.getElementById("modalWget").textContent =
+				`wget -P plugins/ https://github.io{plugin.file}`;
+
+			const tbody = document.getElementById("modalCommands");
+			tbody.innerHTML = plugin.commands.map(c => `
+				<tr>
+					<td><code>${c.cmd}</code></td>
+					<td><code>${c.perm}</code></td>
+					<td>${c.info}</td>
+				</tr>
+			`).join("");
+
+			document.getElementById("modalBackdrop").classList.add("open");
+		}
+
+		function closeModal() {
+			document.getElementById("modalBackdrop").classList.remove("open");
+		}
+
+		function copyWget(btn) {
+			const text = document.getElementById("modalWget").textContent;
+			navigator.clipboard.writeText(text);
+			btn.textContent = "Скопировано!";
+			setTimeout(() => btn.textContent = "Копировать", 1500);
+		}
+
+		renderPlugins();
