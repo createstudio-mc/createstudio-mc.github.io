@@ -1,456 +1,449 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Плагины PaperMC 1.21.x — CreateStudio MC</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Плагины Minecraft 1.21.x — CreateStudio MC</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+		}
 
-    body {
-      background-color: #0d1117;
-      color: #e6edf3;
-      min-height: 100vh;
-    }
+		body {
+			background-color: #0d1117;
+			color: #e6edf3;
+			min-height: 100vh;
+		}
 
-    /* Зелёное верхнее меню */
-    .navbar {
-      background: linear-gradient(90deg, #1a7f37 0%, #2ea043 100%);
-      border-bottom: 2px solid #3fb950;
-      padding: 0 24px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+		.navbar {
+			background: linear-gradient(90deg, #1a7f37 0%, #2ea043 100%);
+			border-bottom: 2px solid #3fb950;
+			padding: 0 24px;
+			height: 60px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+			position: sticky;
+			top: 0;
+			z-index: 100;
+		}
 
-    .brand {
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-    }
+		.brand {
+			font-size: 20px;
+			font-weight: 800;
+			color: #ffffff;
+			text-decoration: none;
+			letter-spacing: 0.3px;
+		}
 
-    .nav-links {
-      display: flex;
-      gap: 8px;
-    }
+		.nav-links {
+			display: flex;
+			gap: 8px;
+		}
 
-    .nav-links a {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
+		.nav-links a {
+			color: #ffffff;
+			text-decoration: none;
+			font-size: 14px;
+			font-weight: 600;
+			padding: 8px 14px;
+			border-radius: 6px;
+			transition: background 0.15s;
+		}
 
-    .nav-links a:hover, .nav-links a.active {
-      background: rgba(255, 255, 255, 0.22);
-    }
+		.nav-links a:hover, .nav-links a.active {
+			background: rgba(255, 255, 255, 0.22);
+		}
 
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 32px 24px;
-    }
+		main {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 32px 24px;
+		}
 
-    /* Шапка раздела PaperMC 1.21.x */
-    .paper-banner {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-left: 4px solid #2ea043;
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+		.paper-banner {
+			background: #161b22;
+			border: 1px solid #30363d;
+			border-left: 4px solid #2ea043;
+			border-radius: 10px;
+			padding: 20px 24px;
+			margin-bottom: 26px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 14px;
+		}
 
-    .paper-banner h1 {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+		.paper-banner h1 {
+			font-size: 24px;
+			font-weight: 800;
+			margin-bottom: 4px;
+		}
 
-    .paper-banner p {
-      color: #8b949e;
-      font-size: 14px;
-    }
+		.paper-banner p {
+			color: #8b949e;
+			font-size: 14px;
+		}
 
-    .core-badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+		.core-badges {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
 
-    .core-badge {
-      background: rgba(46, 160, 67, 0.15);
-      border: 1px solid #2ea043;
-      color: #3fb950;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+		.core-badge {
+			background: rgba(46, 160, 67, 0.15);
+			border: 1px solid #2ea043;
+			color: #3fb950;
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-size: 13px;
+			font-weight: 600;
+		}
 
-    /* Поиск и фильтры */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-      align-items: center;
-    }
+		.toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-bottom: 24px;
+			align-items: center;
+		}
 
-    #searchInput {
-      flex: 1;
-      min-width: 240px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #30363d;
-      background: #161b22;
-      color: #e6edf3;
-      font-size: 14px;
-      outline: none;
-    }
+		#searchInput {
+			flex: 1;
+			min-width: 240px;
+			padding: 10px 14px;
+			border-radius: 8px;
+			border: 1px solid #30363d;
+			background: #161b22;
+			color: #e6edf3;
+			font-size: 14px;
+			outline: none;
+		}
 
-    #searchInput:focus {
-      border-color: #2ea043;
-    }
+		#searchInput:focus {
+			border-color: #2ea043;
+		}
 
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+		.filters {
+			display: flex;
+			gap: 6px;
+			flex-wrap: wrap;
+		}
 
-    .filter-btn {
-      background: #161b22;
-      border: 1px solid #30363d;
-      color: #8b949e;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
+		.filter-btn {
+			background: #161b22;
+			border: 1px solid #30363d;
+			color: #8b949e;
+			padding: 8px 12px;
+			border-radius: 6px;
+			font-size: 13px;
+			cursor: pointer;
+			transition: 0.15s;
+		}
 
-    .filter-btn:hover, .filter-btn.active {
-      border-color: #2ea043;
-      color: #ffffff;
-      background: rgba(46, 160, 67, 0.15);
-    }
+		.filter-btn:hover, .filter-btn.active {
+			border-color: #2ea043;
+			color: #ffffff;
+			background: rgba(46, 160, 67, 0.15);
+		}
 
-    /* Сетка карточек */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
-    }
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+			gap: 18px;
+		}
 
-    .card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s, border-color 0.15s;
-    }
+		.card {
+			background: #161b22;
+			border: 1px solid #30363d;
+			border-radius: 10px;
+			padding: 20px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			transition: transform 0.15s, border-color 0.15s;
+		}
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #3fb950;
-    }
+		.card:hover {
+			transform: translateY(-2px);
+			border-color: #3fb950;
+		}
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
+		.card-top {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 10px;
+			gap: 8px;
+		}
 
-    .card-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
+		.card-title {
+			font-size: 18px;
+			font-weight: 700;
+		}
 
-    .badges {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+		.badges {
+			display: flex;
+			gap: 6px;
+			align-items: center;
+		}
 
-    .ver-badge {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #e6edf3;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-family: monospace;
-    }
+		.ver-badge {
+			background: #21262d;
+			border: 1px solid #30363d;
+			color: #e6edf3;
+			font-size: 12px;
+			padding: 2px 8px;
+			border-radius: 6px;
+			font-family: monospace;
+		}
 
-    .status-release {
-      background: rgba(46, 160, 67, 0.15);
-      color: #3fb950;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
+		.status-release {
+			background: rgba(46, 160, 67, 0.15);
+			color: #3fb950;
+			font-size: 11px;
+			font-weight: 700;
+			padding: 2px 7px;
+			border-radius: 6px;
+		}
 
-    .status-snapshot {
-      background: rgba(210, 153, 34, 0.15);
-      color: #d29922;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
+		.status-snapshot {
+			background: rgba(210, 153, 34, 0.15);
+			color: #d29922;
+			font-size: 11px;
+			font-weight: 700;
+			padding: 2px 7px;
+			border-radius: 6px;
+		}
 
-    .card-desc {
-      color: #8b949e;
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
+		.card-desc {
+			color: #8b949e;
+			font-size: 14px;
+			line-height: 1.5;
+			margin-bottom: 14px;
+		}
 
-    .card-meta {
-      font-size: 12px;
-      color: #8b949e;
-      font-family: monospace;
-      margin-bottom: 14px;
-    }
+		.card-meta {
+			font-size: 12px;
+			color: #8b949e;
+			font-family: monospace;
+			margin-bottom: 14px;
+		}
 
-    .card-actions {
-      display: flex;
-      gap: 8px;
-    }
+		.card-actions {
+			display: flex;
+			gap: 8px;
+		}
 
-    .btn-primary {
-      flex: 1;
-      background: #238636;
-      color: #ffffff;
-      border: none;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
+		.btn-primary {
+			flex: 1;
+			background: #238636;
+			color: #ffffff;
+			border: none;
+			padding: 9px 12px;
+			border-radius: 6px;
+			font-size: 13px;
+			font-weight: 600;
+			text-align: center;
+			text-decoration: none;
+			cursor: pointer;
+			transition: background 0.15s;
+		}
 
-    .btn-primary:hover {
-      background: #2ea043;
-    }
+		.btn-primary:hover {
+			background: #2ea043;
+		}
 
-    .btn-secondary {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #e6edf3;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
+		.btn-secondary {
+			background: #21262d;
+			border: 1px solid #30363d;
+			color: #e6edf3;
+			padding: 9px 12px;
+			border-radius: 6px;
+			font-size: 13px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: border-color 0.15s;
+		}
 
-    .btn-secondary:hover {
-      border-color: #8b949e;
-    }
+		.btn-secondary:hover {
+			border-color: #8b949e;
+		}
 
-    /* Модальное окно */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+		.modal-backdrop {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.75);
+			z-index: 200;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+		}
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+		.modal-backdrop.open {
+			display: flex;
+		}
 
-    .modal {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      max-width: 560px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-    }
+		.modal {
+			background: #161b22;
+			border: 1px solid #30363d;
+			border-radius: 12px;
+			max-width: 560px;
+			width: 100%;
+			padding: 24px;
+			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+		}
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #30363d;
-      padding-bottom: 12px;
-    }
+		.modal-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 14px;
+			border-bottom: 1px solid #30363d;
+			padding-bottom: 12px;
+		}
 
-    .modal-close {
-      background: none;
-      border: none;
-      color: #8b949e;
-      font-size: 22px;
-      cursor: pointer;
-    }
+		.modal-close {
+			background: none;
+			border: none;
+			color: #8b949e;
+			font-size: 22px;
+			cursor: pointer;
+		}
 
-    .cmd-box {
-      background: #0d1117;
-      border: 1px solid #30363d;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 13px;
-      color: #3fb950;
-      margin: 10px 0 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+		.cmd-box {
+			background: #0d1117;
+			border: 1px solid #30363d;
+			padding: 10px 12px;
+			border-radius: 6px;
+			font-family: monospace;
+			font-size: 13px;
+			color: #3fb950;
+			margin: 10px 0 16px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+		}
 
-    .copy-btn {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #e6edf3;
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+		.copy-btn {
+			background: #21262d;
+			border: 1px solid #30363d;
+			color: #e6edf3;
+			padding: 4px 10px;
+			border-radius: 5px;
+			font-size: 12px;
+			cursor: pointer;
+			white-space: nowrap;
+		}
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 8px;
-    }
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 13px;
+			margin-top: 8px;
+		}
 
-    th, td {
-      text-align: left;
-      padding: 8px;
-      border-bottom: 1px solid #30363d;
-    }
+		th, td {
+			text-align: left;
+			padding: 8px;
+			border-bottom: 1px solid #30363d;
+		}
 
-    th {
-      color: #8b949e;
-    }
+		th {
+			color: #8b949e;
+		}
 
-    code {
-      background: #0d1117;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: monospace;
-      color: #58a6ff;
-    }
-  </style>
+		code {
+			background: #0d1117;
+			padding: 2px 6px;
+			border-radius: 4px;
+			font-family: monospace;
+			color: #58a6ff;
+		}
+	</style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <a href="index.html" class="brand">CreateStudio MC</a>
-    <div class="nav-links">
-      <a href="index.html">Главная</a>
-      <a href="plugins.html" class="active">Плагины</a>
-      <a href="https://github.com" target="_blank">GitHub</a>
-    </div>
-  </nav>
+	<nav class="navbar">
+		<a href="index.html" class="brand">CreateStudio MC</a>
+		<div class="nav-links">
+			<a href="index.html">Главная</a>
+			<a href="plugins.html" class="active">Плагины</a>
+			<a href="https://github.com" target="_blank">GitHub</a>
+		</div>
+	</nav>
 
-  <main>
-    <!-- Раздел 1.21.x PaperMC -->
-    <section class="paper-banner">
-      <div>
-        <h1>Плагины для PaperMC 1.21.x</h1>
-        <p>Оптимизированные сборки без просадок TPS. Протестировано на Paper / Purpur 1.21.x.</p>
-      </div>
-      <div class="core-badges">
-        <span class="core-badge">PaperMC 1.21.x</span>
-        <span class="core-badge">Java 21</span>
-      </div>
-    </section>
+	<main>
+		<section class="paper-banner">
+			<div>
+				<h1>Плагины для Minecraft 1.21.x</h1>
+				<p>Написаны на чистом Bukkit / Spigot API. Совместимы с PaperMC и Spigot 1.21.x.</p>
+			</div>
+			<div class="core-badges">
+				<span class="core-badge">Bukkit API 1.21.x</span>
+				<span class="core-badge">Paper / Spigot</span>
+				<span class="core-badge">Java 21</span>
+			</div>
+		</section>
 
-    <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="Поиск по названию или команде (например /gps)...">
-      <div class="filters">
-        <button class="filter-btn active" data-cat="all">Все</button>
-        <button class="filter-btn" data-cat="economy">Экономика</button>
-        <button class="filter-btn" data-cat="utility">Утилиты</button>
-        <button class="filter-btn" data-cat="gameplay">Геймплей</button>
-      </div>
-    </div>
+		<div class="toolbar">
+			<input type="text" id="searchInput" placeholder="Поиск по названию или команде (например /gps)...">
+			<div class="filters">
+				<button class="filter-btn active" data-cat="all">Все</button>
+				<button class="filter-btn" data-cat="economy">Экономика</button>
+				<button class="filter-btn" data-cat="utility">Утилиты</button>
+				<button class="filter-btn" data-cat="gameplay">Геймплей</button>
+			</div>
+		</div>
 
-    <div class="grid" id="pluginsGrid"></div>
-  </main>
+		<div class="grid" id="pluginsGrid"></div>
+	</main>
 
-  <!-- Модальное окно деталей -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
-    <div class="modal" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h2 id="modalTitle">Название плагина</h2>
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-      </div>
-      <p id="modalDesc" class="card-desc"></p>
+	<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+		<div class="modal" onclick="event.stopPropagation()">
+			<div class="modal-header">
+				<h2 id="modalTitle">Название плагина</h2>
+				<button class="modal-close" onclick="closeModal()">&times;</button>
+			</div>
+			<p id="modalDesc" class="card-desc"></p>
 
-      <div style="font-size: 13px; color: #8b949e;">Скачать в папку plugins/ (Linux):</div>
-      <div class="cmd-box">
-        <span id="modalWget">wget -P plugins/ ...</span>
-        <button class="copy-btn" onclick="copyWget(this)">Копировать</button>
-      </div>
+			<div style="font-size: 13px; color: #8b949e;">Скачать в папку plugins/ (Linux):</div>
+			<div class="cmd-box">
+				<span id="modalWget">wget -P plugins/ ...</span>
+				<button class="copy-btn" onclick="copyWget(this)">Копировать</button>
+			</div>
 
-      <div style="font-size: 13px; color: #8b949e;">Команды и права:</div>
-      <table>
-        <thead>
-          <tr>
-            <th>Команда</th>
-            <th>Право</th>
-            <th>Описание</th>
-          </tr>
-        </thead>
-        <tbody id="modalCommands"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <script>
-    const plugins = [
-      {
-        name: "EcoGosuslugi",
-        version: "1.0",
-        status: "RELEASE",
-        category: "economy",
-        file: "EcoGosuslugi-1.0.jar",
-        size: "20.2 KB",
-        				desc: "Система игровых госуслуг, паспортов и заявок для PaperMC 1.21.x.",
+			<div style="font-size: 13px; color: #8b949e;">Команды и права:</div>
+			<table>
+				<thead>
+					<tr>
+						<th>Команда</th>
+						<th>Право</th>
+						<th>Описание</th>
+					</tr>
+				</thead>
+				<tbody id="modalCommands"></tbody>
+			</table>
+		</div>
+	</div>
+		<script>
+		const plugins = [
+			{
+				name: "EcoGosuslugi",
+				version: "1.0",
+				status: "RELEASE",
+				category: "economy",
+				file: "EcoGosuslugi-1.0.jar",
+				size: "20.2 KB",
+				desc: "Система игровых госуслуг, паспортов и заявок для Minecraft 1.21.x.",
 				commands: [
 					{ cmd: "/gosuslugi", perm: "ecogos.use", info: "Открыть меню услуг" },
 					{ cmd: "/gosuslugi reload", perm: "ecogos.admin", info: "Перезагрузить конфиг" }
@@ -554,11 +547,12 @@
 					<div>
 						<div class="card-meta">${p.file} • ${p.size}</div>
 						<div class="card-actions">
-							<button class="btn-secondary" onclick='openModal(${JSON.stringify(p)})'>Команды</button>
+							<button class="btn-secondary">Команды</button>
 							<a href="releases/${p.file}" class="btn-primary" download>Скачать .jar</a>
 						</div>
 					</div>
 				`;
+				card.querySelector(".btn-secondary").addEventListener("click", () => openModal(p));
 				grid.appendChild(card);
 			});
 		}
@@ -604,3 +598,7 @@
 		}
 
 		renderPlugins();
+	</script>
+
+</body>
+</html>
