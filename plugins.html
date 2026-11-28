@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Плагины Minecraft 1.21.x — CreateStudio MC</title>
+	<title>Плагины Minecraft 1.21.x — createstudio-mc</title>
 	<style>
 		* {
 			box-sizing: border-box;
@@ -385,12 +385,12 @@
 		<section class="paper-banner">
 			<div>
 				<h1>Плагины для Minecraft 1.21.x</h1>
-				<p>Написаны на чистом Bukkit / Spigot API. Совместимы с PaperMC и Spigot 1.21.x.</p>
+				<p>Написаны на Bukkit / Paper API. Совместимы с PaperMC и Bukkit 1.21.x.</p>
 			</div>
 			<div class="core-badges">
-				<span class="core-badge">Bukkit API 1.21.x</span>
-				<span class="core-badge">Paper / Spigot</span>
-				<span class="core-badge">Java 21</span>
+				<span class="core-badge">Bukkit / Paper API 1.21.x</span>
+				<span class="core-badge">Paper / Bukkit</span>
+				<span class="core-badge">Java Edition 1.21.x</span>
 			</div>
 		</section>
 
@@ -415,9 +415,9 @@
 			</div>
 			<p id="modalDesc" class="card-desc"></p>
 
-			<div style="font-size: 13px; color: #8b949e;">Скачать в папку plugins/ (Linux):</div>
+			<div style="font-size: 13px; color: #8b949e;">Скачать ядро PaperMC 1.21.x:</div>
 			<div class="cmd-box">
-				<span id="modalWget">wget -P plugins/ ...</span>
+				<span id="modalWget">https://fill-ui.papermc.io/projects/paper/family/1.21</span>
 				<button class="copy-btn" onclick="copyWget(this)">Копировать</button>
 			</div>
 
@@ -434,80 +434,37 @@
 			</table>
 		</div>
 	</div>
-		<script>
+	<script>
 		const plugins = [
 			{
-				name: "EcoGosuslugi",
+				name: "EcoAddon",
 				version: "1.0",
 				status: "RELEASE",
 				category: "economy",
-				file: "EcoGosuslugi-1.0.jar",
+				file: "EcoAddon-1.0.jar",
+				size: "12.0 KB",
+				url: "https://github.com/createstudio-mc/createstudio-mc_plugins/releases/tag/EcoAddon",
+				requires: "EssentialsX, Vault",
+				desc: "Дополнение для EssentialsX: добавляет систему коинов, квартплату и переменную %coins% для плагина TAB. Для работы обязательны EssentialsX и Vault.",
+				commands: [
+					{ cmd: "/ecoaddon", perm: "ecoaddon.admin", info: "Информация о ядре и версии" },
+					{ cmd: "/kvartolata", perm: "ecoaddon.admin", info: "Назначение квартплаты с оплатой до определённой даты; при просрочке списывается сумма со штрафом" },
+					{ cmd: "/kvart confirm", perm: "-", info: "Подтверждает оплату квартплаты (разрешение не нужно, команда обычного игрока)" }
+				]
+			},
+			{
+				name: "EcoShop",
+				version: "1.0",
+				status: "RELEASE",
+				category: "economy",
+				file: "EcoShop-1.0.jar",
 				size: "20.2 KB",
-				desc: "Система игровых госуслуг, паспортов и заявок для Minecraft 1.21.x.",
+				url: "https://github.com/createstudio-mc/createstudio-mc_plugins/releases/tag/ecoshop",
+				requires: "EcoAddon, EssentialsX",
+				desc: "Внутриигровой магазин с поддержкой экономики EcoAddon и EssentialsX. Умеет использовать коины EcoAddon и обычную валюту EssentialsX. Требует установленные EcoAddon и EssentialsX.",
 				commands: [
-					{ cmd: "/gosuslugi", perm: "ecogos.use", info: "Открыть меню услуг" },
-					{ cmd: "/gosuslugi reload", perm: "ecogos.admin", info: "Перезагрузить конфиг" }
-				]
-			},
-			{
-				name: "EcoGPS",
-				version: "1.0.0",
-				status: "RELEASE",
-				category: "utility",
-				file: "EcoGPS-1.0.0.jar",
-				size: "13.5 KB",
-				desc: "Навигатор по точкам, варпам и координатам сервера.",
-				commands: [
-					{ cmd: "/gps <точка>", perm: "ecogps.use", info: "Проложить маршрут" },
-					{ cmd: "/gps set <имя>", perm: "ecogps.admin", info: "Добавить точку" }
-				]
-			},
-			{
-				name: "EcoClicker",
-				version: "1.0",
-				status: "RELEASE",
-				category: "economy",
-				file: "EcoClicker-1.0.jar",
-				size: "8.0 KB",
-				desc: "Игровой кликер для заработка валюты и прокачки множителей.",
-				commands: [
-					{ cmd: "/clicker", perm: "ecoclicker.use", info: "Открыть меню кликера" }
-				]
-			},
-			{
-				name: "EcoApps",
-				version: "1.0",
-				status: "RELEASE",
-				category: "utility",
-				file: "EcoApps-1.0.jar",
-				size: "9.5 KB",
-				desc: "Внутриигровой смартфон с мини-приложениями.",
-				commands: [
-					{ cmd: "/apps", perm: "ecoapps.use", info: "Открыть список приложений" }
-				]
-			},
-			{
-				name: "EcoEnch",
-				version: "1.0",
-				status: "RELEASE",
-				category: "gameplay",
-				file: "EcoEnch-1.0.jar",
-				size: "11.3 KB",
-				desc: "Кастомные зачарования с уникальными эффектами.",
-				commands: [
-					{ cmd: "/ecoench give", perm: "ecoench.admin", info: "Выдать книгу чар" }
-				]
-			},
-			{
-				name: "aRTP",
-				version: "1.0.0",
-				status: "SNAPSHOT",
-				category: "utility",
-				file: "aRTP-1.0.0-SNAPSHOT.jar",
-				size: "6.0 KB",
-				desc: "Асинхронная случайная телепортация без нагрузки на главный поток.",
-				commands: [
-					{ cmd: "/rtp", perm: "artp.use", info: "Случайный телепорт" }
+					{ cmd: "/ecoshop", perm: "ecoshop.use", info: "Открыть меню магазина" },
+					{ cmd: "/ecoshop reload", perm: "ecoshop.admin", info: "Перезагрузить товары" }
 				]
 			}
 		];
@@ -548,7 +505,7 @@
 						<div class="card-meta">${p.file} • ${p.size}</div>
 						<div class="card-actions">
 							<button class="btn-secondary">Команды</button>
-							<a href="releases/${p.file}" class="btn-primary" download>Скачать .jar</a>
+							<a href="${p.url}" class="btn-primary">Скачать .jar</a>
 						</div>
 					</div>
 				`;
@@ -571,8 +528,6 @@
 		function openModal(plugin) {
 			document.getElementById("modalTitle").textContent = `${plugin.name} v${plugin.version}`;
 			document.getElementById("modalDesc").textContent = plugin.desc;
-			document.getElementById("modalWget").textContent =
-				`wget -P plugins/ https://github.io{plugin.file}`;
 
 			const tbody = document.getElementById("modalCommands");
 			tbody.innerHTML = plugin.commands.map(c => `
@@ -588,13 +543,6 @@
 
 		function closeModal() {
 			document.getElementById("modalBackdrop").classList.remove("open");
-		}
-
-		function copyWget(btn) {
-			const text = document.getElementById("modalWget").textContent;
-			navigator.clipboard.writeText(text);
-			btn.textContent = "Скопировано!";
-			setTimeout(() => btn.textContent = "Копировать", 1500);
 		}
 
 		renderPlugins();
