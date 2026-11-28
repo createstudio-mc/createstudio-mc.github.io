@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CreateStudio MC</title>
+  <title>CreateStudio — @createstudio-mc</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,6 +16,8 @@
       background-color: #0d1117;
       color: #e6edf3;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* Зелёное верхнее меню */
@@ -27,7 +29,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -35,7 +36,6 @@
       font-weight: 800;
       color: #ffffff;
       text-decoration: none;
-      letter-spacing: 0.3px;
     }
 
     .nav-links {
@@ -57,28 +57,112 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Пустая рабочая область снизу */
+    /* Блок About по центру */
     main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 32px 24px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .about-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      max-width: 580px;
+      width: 100%;
+      padding: 32px;
+    }
+
+    .about-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .about-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-header h1::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      background: #3fb950;
+      border-radius: 2px;
+    }
+
+    .nick-badge {
+      background: rgba(46, 160, 67, 0.15);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .about-card p {
+      color: #8b949e;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: #e6edf3;
+      font-weight: 600;
+    }
+
+    .team-link {
+      color: #3fb950;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .team-link:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
   <nav class="navbar">
-    <a href="#" class="brand">CreateStudio MC</a>
+    <a href="#" class="brand">CreateStudio</a>
     <div class="nav-links">
       <a href="#">Главная</a>
-      <a href="/plugins.html">Плагины</a>
+      <a href="plugins.html">Лучшие авторские плагины для серверов PaperMC 1.21.x</a>
       <a href="#">Документация</a>
       <a href="https://github.com" target="_blank">GitHub</a>
     </div>
   </nav>
 
   <main>
-    <!-- Снизу пока пусто — сюда добавим контент позже -->
+    <section class="about-card">
+      <div class="about-header">
+        <h1>About</h1>
+        <span class="nick-badge">@createstudio-mc</span>
+      </div>
+      <p>
+        Привет! Я <span class="highlight">createstudio-mc</span> — разработчик и инженер, создаю серверные решения для серверов Minecraft Java и плагины.
+      </p>
+      <p>
+        Также развиваю собственный проект и команду <a href="ecocraft.html" class="team-link">Ecocraft+ Team</a>.
+      </p>
+    </section>
   </main>
 
 </body>
