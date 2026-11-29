@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Плагины Minecraft 1.21.x — createstudio-mc</title>
+	<title>Моды и Схематики Minecraft — createstudio-mc</title>
 	<style>
 		* {
 			box-sizing: border-box;
@@ -107,20 +107,22 @@
 		}
 
 		.toolbar {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 12px;
+			background: #161b22;
+			border: 1px solid #30363d;
+			border-radius: 10px;
+			padding: 16px;
 			margin-bottom: 24px;
-			align-items: center;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
 		}
 
 		#searchInput {
-			flex: 1;
-			min-width: 240px;
+			width: 100%;
 			padding: 10px 14px;
 			border-radius: 8px;
 			border: 1px solid #30363d;
-			background: #161b22;
+			background: #0d1117;
 			color: #e6edf3;
 			font-size: 14px;
 			outline: none;
@@ -130,6 +132,21 @@
 			border-color: #2ea043;
 		}
 
+		.filter-row {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.filter-label {
+			font-size: 12px;
+			color: #8b949e;
+			font-weight: 600;
+			text-transform: uppercase;
+			margin-right: 4px;
+		}
+
 		.filters {
 			display: flex;
 			gap: 6px;
@@ -137,10 +154,10 @@
 		}
 
 		.filter-btn {
-			background: #161b22;
+			background: #0d1117;
 			border: 1px solid #30363d;
 			color: #8b949e;
-			padding: 8px 12px;
+			padding: 6px 12px;
 			border-radius: 6px;
 			font-size: 13px;
 			cursor: pointer;
@@ -155,7 +172,7 @@
 
 		.grid {
 			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 			gap: 18px;
 		}
 
@@ -178,7 +195,7 @@
 		.card-top {
 			display: flex;
 			justify-content: space-between;
-			align-items: center;
+			align-items: flex-start;
 			margin-bottom: 10px;
 			gap: 8px;
 		}
@@ -192,6 +209,18 @@
 			display: flex;
 			gap: 6px;
 			align-items: center;
+			flex-shrink: 0;
+		}
+
+		.type-badge {
+			background: rgba(88, 166, 255, 0.15);
+			border: 1px solid rgba(88, 166, 255, 0.4);
+			color: #58a6ff;
+			font-size: 11px;
+			font-weight: 700;
+			padding: 2px 8px;
+			border-radius: 6px;
+			font-family: monospace;
 		}
 
 		.ver-badge {
@@ -204,24 +233,6 @@
 			font-family: monospace;
 		}
 
-		.status-release {
-			background: rgba(46, 160, 67, 0.15);
-			color: #3fb950;
-			font-size: 11px;
-			font-weight: 700;
-			padding: 2px 7px;
-			border-radius: 6px;
-		}
-
-		.status-snapshot {
-			background: rgba(210, 153, 34, 0.15);
-			color: #d29922;
-			font-size: 11px;
-			font-weight: 700;
-			padding: 2px 7px;
-			border-radius: 6px;
-		}
-
 		.card-desc {
 			color: #8b949e;
 			font-size: 14px;
@@ -229,14 +240,46 @@
 			margin-bottom: 14px;
 		}
 
-		.card-meta {
-			font-size: 12px;
-			color: #8b949e;
-			font-family: monospace;
+		.deps-box {
+			background: #0d1117;
+			border: 1px solid #30363d;
+			border-left: 3px solid #d29922;
+			border-radius: 6px;
+			padding: 8px 12px;
 			margin-bottom: 14px;
 		}
 
-		.card-actions {
+		.deps-label {
+			display: block;
+			font-size: 11px;
+			font-weight: 700;
+			color: #d29922;
+			text-transform: uppercase;
+			margin-bottom: 3px;
+		}
+
+		.deps-list {
+			font-size: 13px;
+			color: #e6edf3;
+			font-family: monospace;
+		}
+
+		.card-tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-bottom: 16px;
+		}
+
+		.card-tag {
+			background: #21262d;
+			border: 1px solid #30363d;
+			color: #8b949e;
+			font-size: 11px;
+			padding: 2px 8px;
+			border-radius: 5px;
+		}
+				.card-actions {
 			display: flex;
 			gap: 8px;
 		}
@@ -326,7 +369,7 @@
 			font-family: monospace;
 			font-size: 13px;
 			color: #3fb950;
-			margin: 10px 0 16px;
+			margin: 8px 0 16px;
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
@@ -344,29 +387,16 @@
 			white-space: nowrap;
 		}
 
-		table {
-			width: 100%;
-			border-collapse: collapse;
-			font-size: 13px;
-			margin-top: 8px;
+		.copy-btn:hover {
+			border-color: #8b949e;
 		}
 
-		th, td {
-			text-align: left;
-			padding: 8px;
-			border-bottom: 1px solid #30363d;
-		}
-
-		th {
+		.empty-msg {
+			grid-column: 1 / -1;
+			text-align: center;
 			color: #8b949e;
-		}
-
-		code {
-			background: #0d1117;
-			padding: 2px 6px;
-			border-radius: 4px;
-			font-family: monospace;
-			color: #58a6ff;
+			padding: 40px 0;
+			font-size: 15px;
 		}
 	</style>
 </head>
@@ -376,7 +406,8 @@
 		<a href="index.html" class="brand">CreateStudio MC</a>
 		<div class="nav-links">
 			<a href="index.html">Главная</a>
-			<a href="plugins.html" class="active">Плагины</a>
+			<a href="plugins.html">Плагины</a>
+			<a href="mods.html" class="active">Моды и Схематики</a>
 			<a href="https://github.com" target="_blank">GitHub</a>
 		</div>
 	</nav>
@@ -384,160 +415,212 @@
 	<main>
 		<section class="paper-banner">
 			<div>
-				<h1>Плагины для Minecraft 1.21.x</h1>
-				<p>Написаны на Bukkit / Paper API. Совместимы с PaperMC и Bukkit 1.21.x.</p>
+				<h1>Моды, Схематики и Датапаки</h1>
+				<p>Авторские модификации, постройки Create (.nbt) и датапаки для Java Edition.</p>
 			</div>
 			<div class="core-badges">
-				<span class="core-badge">Bukkit / Paper API 1.21.x</span>
-				<span class="core-badge">Paper / Bukkit</span>
-				<span class="core-badge">Java Edition 1.21.x</span>
+				<span class="core-badge">Fabric / Forge / NeoForge</span>
+				<span class="core-badge">Create .nbt</span>
+				<span class="core-badge">1.20.1 — 1.21.x</span>
 			</div>
 		</section>
 
 		<div class="toolbar">
-			<input type="text" id="searchInput" placeholder="Поиск по названию или команде (например /gps)...">
-			<div class="filters">
-				<button class="filter-btn active" data-cat="all">Все</button>
-				<button class="filter-btn" data-cat="economy">Экономика</button>
-				<button class="filter-btn" data-cat="utility">Утилиты</button>
-				<button class="filter-btn" data-cat="gameplay">Геймплей</button>
+			<input type="text" id="searchInput" placeholder="Поиск по названию, описанию или зависимостям (например Create)...">
+			
+			<div class="filter-row">
+				<span class="filter-label">Тип:</span>
+				<div class="filters" id="typeFilters"></div>
+			</div>
+
+			<div class="filter-row">
+				<span class="filter-label">Теги:</span>
+				<div class="filters" id="tagFilters"></div>
 			</div>
 		</div>
 
-		<div class="grid" id="pluginsGrid"></div>
+		<div class="grid" id="projectsGrid"></div>
 	</main>
 
 	<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
 		<div class="modal" onclick="event.stopPropagation()">
 			<div class="modal-header">
-				<h2 id="modalTitle">Название плагина</h2>
+				<h2 id="modalTitle">Название проекта</h2>
 				<button class="modal-close" onclick="closeModal()">&times;</button>
 			</div>
 			<p id="modalDesc" class="card-desc"></p>
 
-			<div style="font-size: 13px; color: #8b949e;">Скачать ядро PaperMC 1.21.x:</div>
+			<div style="font-size: 13px; color: #8b949e;">Папка для установки:</div>
 			<div class="cmd-box">
-				<span id="modalWget">https://fill-ui.papermc.io/projects/paper/family/1.21</span>
-				<button class="copy-btn" onclick="copyWget(this)">Копировать</button>
+				<span id="modalPath">.minecraft/mods/</span>
+				<button class="copy-btn" onclick="copyPath()">Копировать</button>
 			</div>
 
-			<div style="font-size: 13px; color: #8b949e;">Команды и права:</div>
-			<table>
-				<thead>
-					<tr>
-						<th>Команда</th>
-						<th>Право</th>
-						<th>Описание</th>
-					</tr>
-				</thead>
-				<tbody id="modalCommands"></tbody>
-			</table>
+			<div class="deps-box" style="margin-bottom: 0;">
+				<span class="deps-label">Требуемые моды (Зависимости):</span>
+				<div class="deps-list" id="modalDeps">Нет</div>
+			</div>
 		</div>
 	</div>
+
 	<script>
-		const plugins = [
+		// БАЗА ПРОЕКТОВ — просто добавляй сюда новые объекты, теги и типы подтянутся сами!
+		const projects = [
 			{
-				name: "EcoAddon",
-				version: "1.0",
-				status: "RELEASE",
-				category: "economy",
-				file: "EcoAddon-1.0.jar",
-				size: "12.0 KB",
-				url: "https://github.com/createstudio-mc/createstudio-mc_plugins/releases/tag/EcoAddon",
-				requires: "EssentialsX, Vault",
-				desc: "Дополнение для EssentialsX: добавляет систему коинов, квартплату и переменную %coins% для плагина TAB. Для работы обязательны EssentialsX и Vault.",
-				commands: [
-					{ cmd: "/ecoaddon", perm: "ecoaddon.admin", info: "Информация о ядре и версии" },
-					{ cmd: "/kvartolata", perm: "ecoaddon.admin", info: "Назначение квартплаты с оплатой до определённой даты; при просрочке списывается сумма со штрафом" },
-					{ cmd: "/kvart confirm", perm: "-", info: "Подтверждает оплату квартплаты (разрешение не нужно, команда обычного игрока)" }
-				]
+				title: "Завод Андезитовых Сплавов",
+				type: "Схематика (.nbt)",
+				version: "1.20.1",
+				description: "Полностью автономная фабрика на базе Create. Выдает до 12 стаков сплавов в час из булыжника и ламинарии.",
+				dependencies: ["Create 0.5.1f+", "Create: Steam 'n' Rails"],
+				tags: ["Create", "Автоматизация", "Ферма", "1.20.1"],
+				installPath: ".minecraft/schematics/",
+				downloadUrl: "#"
 			},
 			{
-				name: "EcoShop",
-				version: "1.0",
-				status: "RELEASE",
-				category: "economy",
-				file: "EcoShop-1.0.jar",
-				size: "20.2 KB",
-				url: "https://github.com/createstudio-mc/createstudio-mc_plugins/releases/tag/ecoshop",
-				requires: "EcoAddon, EssentialsX",
-				desc: "Внутриигровой магазин с поддержкой экономики EcoAddon и EssentialsX. Умеет использовать коины EcoAddon и обычную валюту EssentialsX. Требует установленные EcoAddon и EssentialsX.",
-				commands: [
-					{ cmd: "/ecoshop", perm: "ecoshop.use", info: "Открыть меню магазина" },
-					{ cmd: "/ecoshop reload", perm: "ecoshop.admin", info: "Перезагрузить товары" }
-				]
+				title: "Create: Extra Gears",
+				type: "Мод (.jar)",
+				version: "1.21.1",
+				description: "Аддон для Create, добавляющий новые виды шестерёнок, валов и компактные коробки передач.",
+				dependencies: ["Create", "Fabric API"],
+				tags: ["Fabric", "Create", "Аддон", "1.21.1"],
+				installPath: ".minecraft/mods/",
+				downloadUrl: "#"
+			},
+			{
+				title: "Поезд «Экспресс Нижнего Мира»",
+				type: "Схематика (.nbt)",
+				version: "1.20.1",
+				description: "Детализированный грузопассажирский состав для перевозки ресурсов через порталы в Незер.",
+				dependencies: ["Create 0.5.1+"],
+				tags: ["Create", "Поезда", "Постройка", "1.20.1"],
+				installPath: ".minecraft/schematics/",
+				downloadUrl: "#"
+			},
+			{
+				title: "Better Crushers Recipes",
+				type: "Датапак (.zip)",
+				version: "1.21.x",
+				description: "Добавляет рецепты переработки ненужной брони, инструментов и блоков в дробильных колёсах.",
+				dependencies: ["Create (любая версия)"],
+				tags: ["Датапак", "Create", "Крафты", "1.21.x"],
+				installPath: ".minecraft/saves/<мир>/datapacks/",
+				downloadUrl: "#"
 			}
 		];
 
-		let currentCategory = "all";
-		const grid = document.getElementById("pluginsGrid");
+		let selectedType = "Все";
+		let selectedTags = new Set();
+
+		const grid = document.getElementById("projectsGrid");
 		const searchInput = document.getElementById("searchInput");
+		const typeFiltersEl = document.getElementById("typeFilters");
+		const tagFiltersEl = document.getElementById("tagFilters");
 
-		function renderPlugins() {
-			const query = searchInput.value.toLowerCase().trim();
-			grid.innerHTML = "";
+		function buildFilters() {
+			const types = ["Все", ...new Set(projects.map(p => p.type))];
+			const allTags = [...new Set(projects.flatMap(p => p.tags))];
 
-			const filtered = plugins.filter(p => {
-				const matchesCat = currentCategory === "all" || p.category === currentCategory;
-				const matchesQuery =
-					p.name.toLowerCase().includes(query) ||
-					p.desc.toLowerCase().includes(query) ||
-					p.commands.some(c => c.cmd.toLowerCase().includes(query));
-				return matchesCat && matchesQuery;
+			typeFiltersEl.innerHTML = types.map(type => `
+				<button class="filter-btn ${type === selectedType ? 'active' : ''}" data-type="${type}">
+					${type}
+				</button>
+			`).join("");
+
+			tagFiltersEl.innerHTML = allTags.map(tag => `
+				<button class="filter-btn ${selectedTags.has(tag) ? 'active' : ''}" data-tag="${tag}">
+					${tag}
+				</button>
+			`).join("");
+
+			typeFiltersEl.querySelectorAll(".filter-btn").forEach(btn => {
+				btn.addEventListener("click", () => {
+					selectedType = btn.dataset.type;
+					typeFiltersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+					btn.classList.add("active");
+					renderCards();
+				});
 			});
 
-			filtered.forEach(p => {
-				const statusClass = p.status === "RELEASE" ? "status-release" : "status-snapshot";
-				const card = document.createElement("div");
-				card.className = "card";
-				card.innerHTML = `
-					<div>
-						<div class="card-top">
-							<div class="card-title">${p.name}</div>
-							<div class="badges">
-								<span class="${statusClass}">${p.status}</span>
-								<span class="ver-badge">${p.version}</span>
-							</div>
-						</div>
-						<p class="card-desc">${p.desc}</p>
-					</div>
-					<div>
-						<div class="card-meta">${p.file} • ${p.size}</div>
-						<div class="card-actions">
-							<button class="btn-secondary">Команды</button>
-							<a href="${p.url}" class="btn-primary">Скачать .jar</a>
-						</div>
-					</div>
-				`;
-				card.querySelector(".btn-secondary").addEventListener("click", () => openModal(p));
-				grid.appendChild(card);
+			tagFiltersEl.querySelectorAll(".filter-btn").forEach(btn => {
+				btn.addEventListener("click", () => {
+					const tag = btn.dataset.tag;
+					if (selectedTags.has(tag)) {
+						selectedTags.delete(tag);
+						btn.classList.remove("active");
+					} else {
+						selectedTags.add(tag);
+						btn.classList.add("active");
+					}
+					renderCards();
+				});
 			});
 		}
 
-		document.querySelectorAll(".filter-btn").forEach(btn => {
-			btn.addEventListener("click", () => {
-				document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-				btn.classList.add("active");
-				currentCategory = btn.dataset.cat;
-				renderPlugins();
+		function renderCards() {
+			const query = searchInput.value.toLowerCase().trim();
+
+			const filtered = projects.filter(p => {
+				const matchesType = selectedType === "Все" || p.type === selectedType;
+				const matchesTags = [...selectedTags].every(t => p.tags.includes(t));
+				const matchesSearch =
+					p.title.toLowerCase().includes(query) ||
+					p.description.toLowerCase().includes(query) ||
+					p.dependencies.some(d => d.toLowerCase().includes(query)) ||
+					p.tags.some(t => t.toLowerCase().includes(query));
+
+				return matchesType && matchesTags && matchesSearch;
 			});
-		});
 
-		searchInput.addEventListener("input", renderPlugins);
+			if (filtered.length === 0) {
+				grid.innerHTML = `<div class="empty-msg">По вашему запросу ничего не найдено</div>`;
+				return;
+			}
 
-		function openModal(plugin) {
-			document.getElementById("modalTitle").textContent = `${plugin.name} v${plugin.version}`;
-			document.getElementById("modalDesc").textContent = plugin.desc;
+			grid.innerHTML = filtered.map((p) => {
+				const realIndex = projects.indexOf(p);
+				const depsText = p.dependencies && p.dependencies.length > 0
+					? p.dependencies.join(", ")
+					: "Не требуются";
 
-			const tbody = document.getElementById("modalCommands");
-			tbody.innerHTML = plugin.commands.map(c => `
-				<tr>
-					<td><code>${c.cmd}</code></td>
-					<td><code>${c.perm}</code></td>
-					<td>${c.info}</td>
-				</tr>
-			`).join("");
+				return `
+					<div class="card">
+						<div>
+							<div class="card-top">
+								<h2 class="card-title">${p.title}</h2>
+								<div class="badges">
+									<span class="type-badge">${p.type}</span>
+									<span class="ver-badge">${p.version}</span>
+								</div>
+							</div>
+							<p class="card-desc">${p.description}</p>
+							
+							<div class="deps-box">
+								<span class="deps-label">Зависимости (нужные моды):</span>
+								<div class="deps-list">${depsText}</div>
+							</div>
+						</div>
 
+						<div>
+							<div class="card-tags">
+								${p.tags.map(tag => `<span class="card-tag">${tag}</span>`).join("")}
+							</div>
+							<div class="card-actions">
+								<a href="${p.downloadUrl}" class="btn-primary">Скачать</a>
+								<button class="btn-secondary" onclick="openModal(${realIndex})">Установка</button>
+							</div>
+						</div>
+					</div>
+				`;
+			}).join("");
+		}
+
+		function openModal(index) {
+			const p = projects[index];
+			document.getElementById("modalTitle").textContent = p.title;
+			document.getElementById("modalDesc").textContent = p.description;
+			document.getElementById("modalPath").textContent = p.installPath;
+			document.getElementById("modalDeps").textContent =
+				p.dependencies && p.dependencies.length > 0 ? p.dependencies.join(", ") : "Не требуются";
 			document.getElementById("modalBackdrop").classList.add("open");
 		}
 
@@ -545,8 +628,17 @@
 			document.getElementById("modalBackdrop").classList.remove("open");
 		}
 
-		renderPlugins();
-	</script>
+		function copyPath() {
+			const text = document.getElementById("modalPath").textContent;
+			navigator.clipboard.writeText(text);
+			const btn = document.querySelector(".copy-btn");
+			btn.textContent = "Скопировано!";
+			setTimeout(() => btn.textContent = "Копировать", 1500);
+		}
+				searchInput.addEventListener("input", renderCards);
 
+		buildFilters();
+		renderCards();
+	</script>
 </body>
 </html>
