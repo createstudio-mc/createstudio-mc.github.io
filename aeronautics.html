@@ -467,45 +467,15 @@
 		// БАЗА ПРОЕКТОВ — просто добавляй сюда новые объекты, теги и типы подтянутся сами!
 		const projects = [
 			{
-				title: "Завод Андезитовых Сплавов",
-				type: "Схематика (.nbt)",
-				version: "1.20.1",
-				description: "Полностью автономная фабрика на базе Create. Выдает до 12 стаков сплавов в час из булыжника и ламинарии.",
-				dependencies: ["Create 0.5.1f+", "Create: Steam 'n' Rails"],
-				tags: ["Create", "Автоматизация", "Ферма", "1.20.1"],
-				installPath: ".minecraft/schematics/",
-				downloadUrl: "#"
-			},
-			{
-				title: "Create: Extra Gears",
-				type: "Мод (.jar)",
+				title: "Пушка "СМЕРТЬ-300"",
+				type: "Схематика мода Create: Toolgun(.excraft)",
 				version: "1.21.1",
-				description: "Аддон для Create, добавляющий новые виды шестерёнок, валов и компактные коробки передач.",
-				dependencies: ["Create", "Fabric API"],
-				tags: ["Fabric", "Create", "Аддон", "1.21.1"],
-				installPath: ".minecraft/mods/",
-				downloadUrl: "#"
+				description: "Стационарная пушка на физике Create Aeronautics",
+				dependencies: ["Create(любая совместимая)", "Create: Aeronautics(любая совместимая)", "Create: Big Cannons(любая совместимая)", "Create Big Cannons: Advanced Tehnologies(любая совместимая)"],
+				tags: ["Create", "Aeronautics", "Aeronautics physic contraptions", "1.21.1"],
+				installPath: ".minecraft/enxv_aeronautics_structures/(путь может отличаться)",
+				downloadUrl: "https://github.com/createstudio-mc/createstudio-mc_plugins/releases/tag/Create-Toolgun_shematic"
 			},
-			{
-				title: "Поезд «Экспресс Нижнего Мира»",
-				type: "Схематика (.nbt)",
-				version: "1.20.1",
-				description: "Детализированный грузопассажирский состав для перевозки ресурсов через порталы в Незер.",
-				dependencies: ["Create 0.5.1+"],
-				tags: ["Create", "Поезда", "Постройка", "1.20.1"],
-				installPath: ".minecraft/schematics/",
-				downloadUrl: "#"
-			},
-			{
-				title: "Better Crushers Recipes",
-				type: "Датапак (.zip)",
-				version: "1.21.x",
-				description: "Добавляет рецепты переработки ненужной брони, инструментов и блоков в дробильных колёсах.",
-				dependencies: ["Create (любая версия)"],
-				tags: ["Датапак", "Create", "Крафты", "1.21.x"],
-				installPath: ".minecraft/saves/<мир>/datapacks/",
-				downloadUrl: "#"
-			}
 		];
 
 		let selectedType = "Все";
