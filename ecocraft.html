@@ -1,70 +1,240 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ecocraft+ Team — createstudio-mc</title>
-    <!-- Замени style.css на путь к твоему основному файлу стилей -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecocraft+ Team — createstudio-mc</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Зелёное верхнее меню */
+    .navbar {
+      background: linear-gradient(90deg, #1a7f37 0%, #2ea043 100%);
+      border-bottom: 2px solid #3fb950;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Основной контейнер по центру */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .about-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px;
+    }
+
+    .about-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .about-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-header h1::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      background: #3fb950;
+      border-radius: 2px;
+    }
+
+    .nick-badge {
+      background: rgba(46, 160, 67, 0.15);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .about-card p {
+      color: #8b949e;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      color: #e6edf3;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 20px 0 10px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .feature-list li {
+      color: #8b949e;
+      font-size: 14px;
+      line-height: 1.6;
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .feature-list li::before {
+      content: "•";
+      color: #3fb950;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .highlight {
+      color: #e6edf3;
+      font-weight: 600;
+    }
+
+    .team-link {
+      color: #3fb950;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .team-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background: rgba(46, 160, 67, 0.15);
+      color: #3fb950;
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-back:hover {
+      background: rgba(46, 160, 67, 0.25);
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">
-            <a href="index.html">createstudio-mc</a>
-        </div>
-        <nav>
-            <a href="index.html">Главная</a>
-            <a href="mods.html">Проекты по модам</a>
-            <a href="plugins.html">Лучшие авторские плагины для серверов</a>
-            <a href="docs.html">Документация</a>
-            <a href="https://github.com" target="_blank">GitHub</a>
-        </nav>
-    </header>
+  <nav class="navbar">
+    <a href="index.html" class="brand">createstudio-mc</a>
+    <div class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="aeronautics.html">Проекты по модам</a>
+      <a href="plugins.html">Лучшие авторские плагины для серверов</a>
+      <a href="https://github.com/createstudio-mc/createstudio-mc.github.io/blob/main/documentation.md">Документация</a>
+      <a href="https://github.com/createstudio-mc" target="_blank">GitHub</a>
+    </div>
+  </nav>
 
-    <main>
-        <section id="about-ecocraft">
-            <h1>Ecocraft+ Team</h1>
-            <p class="subtitle">Команда разработки и игровой проект для Minecraft Java Edition</p>
-            
-            <p>
-                <strong>Ecocraft+ Team</strong> — это объединение разработчиков, энтузиастов и инженеров под руководством 
-                <a href="index.html">@createstudio-mc</a>. Мы создаём уникальные игровые механики, 
-                оптимизированные серверные сборки и авторские решения для комфортной игры в Minecraft.
-            </p>
-        </section>
+  <main>
+    <section class="about-card">
+      <div class="about-header">
+        <h1>Ecocraft+ Team</h1>
+        <span class="nick-badge">Team & Project</span>
+      </div>
 
-        <section id="directions">
-            <h2>Чем мы занимаемся</h2>
-            <ul>
-                <li><strong>Разработка серверов:</strong> создание стабильных и продуманных игровых миров на базе Minecraft Java.</li>
-                <li><strong>Авторские плагины и моды:</strong> написание собственных инструментов для расширения геймплея и защиты сервера.</li>
-                <li><strong>Развитие сообщества:</strong> поддержка игроков, проведение ивентов и открытая публикация наработок.</li>
-            </ul>
-        </section>
+      <p>
+        <span class="highlight">Ecocraft+ Team</span> — команда разработчиков и игровой проект для серверов <span class="highlight">Minecraft Java Edition</span> (PaperMC / Bukkit 1.21.x), созданный и развиваемый <a href="index.html" class="team-link">@createstudio-mc</a>.
+      </p>
 
-        <section id="team">
-            <h2>Состав команды</h2>
-            <ul>
-                <li><strong>createstudio-mc</strong> — основатель проекта, ведущий разработчик и серверный инженер.</li>
-                <!-- Сюда можно добавить других участников -->
-                <li><strong>[Никнейм участника]</strong> — роль в проекте (например, геймдизайнер, билдер или модератор).</li>
-            </ul>
-        </section>
+      <div class="section-title">Направления работы</div>
+      <ul class="feature-list">
+        <li><span class="highlight">Серверная архитектура:</span> создание оптимизированных и стабильных сборок с продуманной экономикой и механиками.</li>
+        <li><span class="highlight">Авторские плагины:</span> разработка собственных решений для администрирования, защиты и расширения геймплея.</li>
+        <li><span class="highlight">Инженерные инструменты:</span> интеграция серверных утилит и открытых репозиториев на GitHub.</li>
+      </ul>
 
-        <section id="links">
-            <h2>Ссылки и ресурсы проекта</h2>
-            <ul>
-                <li><a href="https://github.com" target="_blank">GitHub организации / разработчика</a></li>
-                <li><a href="#" target="_blank">Discord-сервер сообщества</a></li>
-                <li><a href="#" target="_blank">Telegram-канал с новостями</a></li>
-            </ul>
-        </section>
-    </main>
+      <div class="section-title">Команда</div>
+      <ul class="feature-list">
+        <li><span class="highlight">createstudio-mc</span> — основатель, ведущий разработчик плагинов и серверный инженер.</li>
+      </ul>
 
-    <footer>
-        <p>© 2026 createstudio-mc & Ecocraft+ Team</p>
-    </footer>
+      <div class="card-footer">
+        <a href="index.html" class="btn-back">← Вернуться на главную</a>
+        <a href="https://github.com/createstudio-mc" target="_blank" class="team-link">Репозитории на GitHub →</a>
+      </div>
+    </section>
+  </main>
 
 </body>
-              </html>
+</html>
