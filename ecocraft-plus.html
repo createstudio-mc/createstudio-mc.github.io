@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecocraft+ Team — Серверный проект Minecraft</title>
+    <style>
+        :root {
+            --bg: #0a0c10;
+            --surface: #12151c;
+            --surface-hover: #181c26;
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.2);
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --border: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Верхняя панель */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Заголовок */
+        .intro {
+            margin-bottom: 50px;
+        }
+
+        .intro h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        /* Панель подключения */
+        .connect-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .ip-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+
+        .ip-chip:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .ip-chip span.tag {
+            background: var(--primary-glow);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: sans-serif;
+            font-weight: 600;
+        }
+
+        /* Блоки */
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+
+        .box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .box p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* Команда */
+        .team-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+
+        .member {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 10px;
+        }
+
+        .member-role {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .member-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="topbar">
+        <div class="brand">
+            <div class="status-dot"></div>
+            Ecocraft+
+        </div>
+        <div class="nav-links">
+            <a href="https://github.io">Портфолио</a>
+            <a href="#">Документация</a>
+            <a href="#">GitHub</a>
+        </div>
+    </div>
+
+    <section class="intro">
+        <h1>Ecocraft+ Server</h1>
+        <p>Инженерный подход к созданию серверов Minecraft Java. Собственные плагины, продуманная экономическая модель и высокая производительность.</p>
+        
+        <div class="connect-bar">
+            <div class="ip-chip" onclick="copyAddress(this)">
+                <span id="ip">play.ecocraft.ru</span>
+                <span class="tag" id="copy-status">Копировать</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Технические особенности</h2>
+        <div class="features">
+            <div class="box">
+                <h3>Собственный стек плагинов</h3>
+                <p>Уникальные серверные решения от createstudio-mc без лишней нагрузки на ядро.</p>
+            </div>
+            <div class="box">
+                <h3>Экономика и баланс</h3>
+                <p>Продуманная система развития, торговли и взаимодействия между игроками.</p>
+            </div>
+            <div class="box">
+                <h3>Оптимизация</h3>
+                <p>Тонкая настройка JVM и серверных конфигов для стабильных 20 TPS.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Команда Ecocraft+ Team</h2>
+        <div class="team-list">
+            <div class="member">
+                <div class="member-role">Основатель & Lead Dev</div>
+                <div class="member-name">@createstudio-mc</div>
+            </div>
+            <div class="member">
+                <div class="member-role">Разработка & Поддержка</div>
+                <div class="member-name">ChaiNikStudio</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>Ecocraft+ Team • 2026</div>
+        <div>
+            <a href="https://github.io">createstudio-mc.github.io</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+    function copyAddress(element) {
+        const ip = document.getElementById('ip').innerText;
+        const status = document.getElementById('copy-status');
+        navigator.clipboard.writeText(ip).then(() => {
+            status.innerText = 'Готово!';
+            setTimeout(() => {
+                status.innerText = 'Копировать';
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
