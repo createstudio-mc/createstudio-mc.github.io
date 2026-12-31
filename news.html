@@ -12,6 +12,13 @@
             --text-main: #c9d1d9;
             --text-muted: #8b949e;
             --accent: #58a6ff;
+            --vk-color: #0077ff;
+            --vk-hover: #0066dd;
+            --tag-bg: rgba(56, 139, 253, 0.15);
+            --tag-border: rgba(56, 139, 253, 0.4);
+            --version-bg: rgba(46, 160, 67, 0.15);
+            --version-border: rgba(46, 160, 67, 0.4);
+            --version-text: #3fb950;
         }
 
         body {
@@ -64,10 +71,39 @@
             padding: 0 1rem;
         }
 
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
         h1 {
             color: #fff;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.5rem;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .vk-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--vk-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .vk-btn:hover {
+            background-color: var(--vk-hover);
         }
 
         .news-card {
@@ -78,11 +114,42 @@
             margin-bottom: 1.5rem;
         }
 
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
         .news-date {
             font-size: 0.85rem;
-            color: var(--accent);
-            margin-bottom: 0.3rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .news-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
             font-weight: 600;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            background-color: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            color: var(--accent);
+        }
+
+        /* Если тег начинается с цифры (версия игры, например 1.20.1), он красится в зелёный */
+        .tag.version {
+            background-color: var(--version-bg);
+            border-color: var(--version-border);
+            color: var(--version-text);
         }
 
         .news-title {
@@ -93,7 +160,7 @@
 
         .news-content {
             margin: 0;
-            white-space: pre-line; /* Сохраняет переносы строк из news.txt */
+            white-space: pre-line;
         }
 
         .status-msg {
@@ -110,12 +177,18 @@
     <nav>
         <a href="index.html">Главная</a>
         <a href="news.html" class="active">Новости</a>
-        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://vk.ru" target="_blank" rel="noopener noreferrer">Ecocraft+ Team (VK)</a>
     </nav>
 </header>
 
 <main>
-    <h1>Новости проекта</h1>
+    <div class="page-header">
+        <h1>Новости проекта</h1>
+        <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="vk-btn">
+            Группа ВК Ecocraft+ Team
+        </a>
+    </div>
+
     <div id="news-container">
         <div class="status-msg">Загрузка новостей...</div>
     </div>
@@ -125,7 +198,6 @@
     async function loadNews() {
         const container = document.getElementById('news-container');
         try {
-            // Добавляем ?t=Date.now(), чтобы браузер не кешировал старый news.txt
             const response = await fetch('news.txt?t=' + Date.now());
             
             if (!response.ok) {
@@ -133,8 +205,6 @@
             }
 
             const text = await response.text();
-            
-            // Разделяем новости по тройному дефису "---"
             const blocks = text.split('---').map(b => b.trim()).filter(b => b.length > 0);
 
             if (blocks.length === 0) {
@@ -146,15 +216,32 @@
 
             blocks.forEach(block => {
                 const lines = block.split('\n');
-                // 1-я строка: Дата, 2-я строка: Заголовок, остальное: Текст новости
-                const date = lines[0] || '';
-                const title = lines[1] || 'Без заголовка';
-                const content = lines.slice(2).join('\n').trim();
+                // Строка 1: Дата
+                // Строка 2: Теги и версии через запятую (если пусто или "-", теги не выводятся)
+                // Строка 3: Заголовок
+                // Остальное: Текст новости
+                const date = (lines[0] || '').trim();
+                const rawTags = (lines[1] || '').trim();
+                const title = (lines[2] || 'Без заголовка').trim();
+                const content = lines.slice(3).join('\n').trim();
+
+                let tagsHtml = '';
+                if (rawTags && rawTags !== '-') {
+                    const tagsList = rawTags.split(',').map(t => t.trim()).filter(t => t.length > 0);
+                    tagsHtml = '<div class="news-tags">' + tagsList.map(tag => {
+                        // Если тег начинается с цифры (например 1.20.1, 1.21), считаем его версией Minecraft
+                        const isVersion = /^\d/.test(tag);
+                        return `<span class="tag ${isVersion ? 'version' : ''}">${escapeHtml(tag)}</span>`;
+                    }).join('') + '</div>';
+                }
 
                 const card = document.createElement('article');
                 card.className = 'news-card';
                 card.innerHTML = `
-                    <div class="news-date">${escapeHtml(date)}</div>
+                    <div class="news-meta">
+                        <span class="news-date">${escapeHtml(date)}</span>
+                        ${tagsHtml}
+                    </div>
                     <h2 class="news-title">${escapeHtml(title)}</h2>
                     <p class="news-content">${escapeHtml(content)}</p>
                 `;
@@ -167,7 +254,6 @@
         }
     }
 
-    // Защита от случайного слома вёрстки HTML-символами
     function escapeHtml(str) {
         return str.replace(/[&<>"']/g, function(m) {
             return {
